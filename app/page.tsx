@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Navegacion from './componentes/Navegacion';
 import Hero from './componentes/Hero';
+import GaleriaShows from './componentes/GaleriaShows';
 import ProcesoCompra from './componentes/ProcesoCompra';
 import InicioSesion from './componentes/InicioSesion';
 import Registro from './componentes/Registro';
@@ -38,12 +39,15 @@ export default function Home() {
 
       <main className="flex-1">
         {vista === 'inicio' && (
-          <Hero onComprarClick={irACompra} />
+          <>
+            <Hero onComprarClick={irACompra} />
+            <GaleriaShows />
+          </>
         )}
 
         {vista === 'compra' && (
           <div className="max-w-5xl mx-auto px-4">
-            <ProcesoCompra onFinalizado={irAPerfil} />
+            <ProcesoCompra onFinalizado={irAPerfil} onVolver={irAInicio} />
           </div>
         )}
 
@@ -51,6 +55,7 @@ export default function Home() {
           <InicioSesion 
             onIrARegistro={irARegistro} 
             onExito={() => setVista('inicio')} 
+            onVolver={irAInicio}
           />
         )}
 
@@ -58,12 +63,13 @@ export default function Home() {
           <Registro 
             onIrALogin={irALogin} 
             onExito={() => setVista('inicio')} 
+            onVolver={irAInicio}
           />
         )}
 
         {vista === 'perfil' && (
           <div className="max-w-6xl mx-auto w-full">
-            <PerfilUsuario />
+            <PerfilUsuario onVolver={irAInicio} />
           </div>
         )}
       </main>

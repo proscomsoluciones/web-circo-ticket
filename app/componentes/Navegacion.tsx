@@ -24,8 +24,8 @@ const Navegacion: React.FC<NavegacionProps> = ({ onIrAPerfil, onIrAInicio, onIrA
             <Snowflake size={24} />
           </div>
           <div>
-            <h1 className="text-2xl font-black tracking-tighter uppercase italic leading-none">Estrellas sobre Hielo</h1>
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] opacity-80">Gala Internacional</span>
+            <h1 className="text-xl md:text-2xl font-black tracking-tighter uppercase italic leading-none">Estrellas sobre Hielo</h1>
+            <span className="text-[9px] md:text-[10px] font-bold uppercase tracking-[0.2em] opacity-80">Gala Internacional</span>
           </div>
         </div>
 

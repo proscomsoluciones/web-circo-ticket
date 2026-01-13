@@ -59,7 +59,7 @@ const Entrada: React.FC<TicketProps> = ({ ticket }) => {
           </div>
 
           <div className="pt-6 border-t border-dashed border-slate-200">
-            <p className="text-[10px] font-black text-slate-400 uppercase leading-none mb-2 tracking-widest">Titular del Pase</p>
+            <p className="text-[10px] font-black text-slate-400 uppercase leading-none mb-2 tracking-widest">Titular del Ticket</p>
             <p className="text-2xl font-black text-slate-900 uppercase italic leading-none">{ticket.holderName}</p>
           </div>
         </div>

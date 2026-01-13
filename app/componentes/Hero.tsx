@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react';
-import { Snowflake, Play, Ticket, Sparkles } from 'lucide-react';
+import { Snowflake, ChevronRight, User, MapPin, Clock, Calendar } from 'lucide-react';
 
 interface HeroProps {
   onComprarClick: () => void;
@@ -9,74 +9,106 @@ interface HeroProps {
 
 const Hero: React.FC<HeroProps> = ({ onComprarClick }) => {
   return (
-    <div className="relative overflow-hidden bg-white pt-16 pb-32">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="lg:grid lg:grid-cols-12 lg:gap-8">
-          <div className="sm:text-center md:max-w-2xl md:mx-auto lg:col-span-6 lg:text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-xs font-black uppercase tracking-widest mb-6">
-              <Sparkles size={14} />
-              <span>Gala 2024</span>
+    <div className="relative min-h-[95vh] flex items-center overflow-hidden bg-slate-950">
+      {/* Background Image with Elite Overlay */}
+      <div 
+        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat scale-105"
+        style={{ 
+          backgroundImage: 'url("/images/hero-ice.png")',
+          transition: 'transform 20s ease-out'
+        }}
+      />
+      <div className="absolute inset-0 z-10 bg-gradient-to-r from-slate-950 via-slate-950/80 to-transparent" />
+      <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 pt-20 pb-20 lg:pt-0 lg:pb-0 w-full">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          
+          <div className="max-w-3xl animate-in slide-in-from-left-8 duration-1000">
+            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-blue-600/20 border border-blue-500/30 backdrop-blur-md mb-10">
+              <Snowflake className="text-blue-400 animate-spin-slow" size={18} />
+              <span className="text-blue-100 text-xs font-black uppercase tracking-[0.3em] italic">Gala Internacional 2024</span>
             </div>
-            <h1 className="text-4xl tracking-tight font-black text-slate-900 sm:text-6xl lg:text-7xl italic uppercase leading-none">
-              <span className="block">Danza y Magia</span>
-              <span className="block text-blue-600">Sobre el Hielo</span>
+            
+            <h1 className="text-6xl md:text-8xl lg:text-[100px] font-black text-white leading-[0.85] uppercase italic mb-8">
+              Danza y Magia <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-blue-200 to-white">Sobre el Hielo</span>
             </h1>
-            <p className="mt-6 text-xl text-slate-500 font-medium leading-relaxed">
-              Descubre un espectáculo sin precedentes donde el patinaje artístico se fusiona con la acrobacia de élite. Las mejores estrellas del mundo llegan para transformar la pista en un universo de cristales y emoción.
+            
+            <p className="text-lg md:text-xl text-slate-300 font-medium leading-relaxed mb-12 max-w-2xl opacity-90 italic">
+              Vive el espectáculo más prestigioso del mundo. Una producción de élite que combina el arte del patinaje artístico con la magia del invierno.
             </p>
-            <div className="mt-10 sm:flex sm:justify-center lg:justify-start gap-4">
-              <button
+            
+            <div className="flex flex-col sm:flex-row gap-6">
+              <button 
                 onClick={onComprarClick}
-                className="flex items-center justify-center gap-3 px-8 py-4 border border-transparent text-xl font-black rounded-[24px] text-white bg-blue-600 hover:bg-blue-700 transition-all shadow-2xl shadow-blue-200 hover:scale-105 active:scale-95 italic uppercase w-full sm:w-auto"
+                className="group relative px-10 py-5 bg-blue-600 rounded-2xl overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-2xl shadow-blue-600/30"
               >
-                <Ticket size={24} />
-                Comprar Entradas
-              </button>
-              <button className="mt-3 sm:mt-0 flex items-center justify-center gap-3 px-8 py-4 border-2 border-slate-100 text-xl font-black rounded-[24px] text-slate-700 bg-white hover:bg-slate-50 transition-all italic uppercase w-full sm:w-auto">
-                <Play size={20} fill="currentColor" />
-                Ver Trailer
-              </button>
-            </div>
-            <div className="mt-12 flex items-center gap-8 sm:justify-center lg:justify-start">
-              <div className="flex -space-x-3">
-                {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="w-12 h-12 rounded-full border-4 border-white bg-slate-200 overflow-hidden">
-                    <img src={`https://i.pravatar.cc/100?img=${i + 20}`} alt="User" />
-                  </div>
-                ))}
-              </div>
-              <div className="text-sm font-bold text-slate-400">
-                <span className="block text-slate-900 font-black">+15,000 espectadores</span>
-                YA VIVIERON LA MAGIA
-              </div>
-            </div>
-          </div>
-          <div className="mt-12 relative sm:max-w-lg sm:mx-auto lg:mt-0 lg:max-w-none lg:mx-0 lg:col-span-6 lg:flex lg:items-center">
-            <div className="relative mx-auto w-full rounded-[40px] shadow-2xl overflow-hidden group">
-              <div className="absolute inset-0 bg-blue-600/10 group-hover:bg-transparent transition-colors z-10" />
-              <img
-                className="w-full transform group-hover:scale-105 transition-transform duration-700"
-                src="https://images.unsplash.com/photo-1517177646040-d8f2849c6701?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
-                alt="Patinaje sobre hielo"
-              />
-              <div className="absolute bottom-8 left-8 right-8 bg-white/90 backdrop-blur-md p-6 rounded-3xl z-20 border border-white/20">
-                <p className="text-blue-600 font-black italic uppercase text-xs tracking-widest mb-1">Próxima Función</p>
-                <div className="flex justify-between items-end">
-                  <div>
-                    <p className="text-2xl font-black text-slate-900 leading-none">Movistar Arena</p>
-                    <p className="text-sm font-bold text-slate-500">Hoy, 20:30 HRS</p>
-                  </div>
-                  <div className="bg-blue-600 text-white px-4 py-2 rounded-xl text-xs font-black italic">ULTIMOS CUPOS</div>
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                <div className="flex items-center justify-center gap-3 text-white">
+                  <span className="text-xl font-black uppercase italic">Comprar Tickets</span>
+                  <ChevronRight size={24} className="group-hover:translate-x-1 transition-transform" />
                 </div>
-              </div>
+              </button>
+              
+              <button className="px-10 py-5 bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl text-white font-black uppercase italic text-xl hover:bg-white/10 transition-all flex items-center justify-center gap-3">
+                 Ver Tráiler
+              </button>
+            </div>
+
+        
+          </div>
+
+          {/* Floating Next Show Card - REDESIGNED */}
+          <div className="lg:justify-self-end w-full max-w-md animate-in slide-in-from-right-12 duration-1000">
+            <div className="bg-slate-900/40 backdrop-blur-3xl rounded-[40px] p-8 border border-white/10 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.5)] relative group">
+               <div className="absolute -top-4 -right-4 bg-blue-600 text-white px-6 py-2 rounded-2xl text-[10px] font-black italic uppercase shadow-xl z-20 animate-bounce">
+                  Últimos Cupos
+               </div>
+               
+               <div className="flex items-center gap-3 mb-8">
+                  <div className="w-2 h-2 rounded-full bg-blue-500 animate-ping" />
+                  <span className="text-[10px] font-black uppercase tracking-[0.4em] text-blue-500 italic">Próxima Función</span>
+               </div>
+
+               <div className="space-y-6">
+                  <div className="flex items-start gap-4">
+                     <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center text-blue-400 border border-white/5 shadow-inner">
+                        <MapPin size={28} />
+                     </div>
+                     <div>
+                        <h3 className="text-3xl font-black text-white uppercase italic leading-none mb-1">Movistar Arena</h3>
+                        <p className="text-slate-400 font-bold text-xs uppercase tracking-widest">Santiago, Chile</p>
+                     </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4 pt-4 border-t border-white/5">
+                     <div className="flex items-center gap-3">
+                        <Calendar size={18} className="text-slate-500" />
+                        <span className="text-white font-black uppercase italic text-sm">Hoy</span>
+                     </div>
+                     <div className="flex items-center gap-3">
+                        <Clock size={18} className="text-slate-500" />
+                        <span className="text-white font-black uppercase italic text-sm">20:30 HRS</span>
+                     </div>
+                  </div>
+               </div>
+
+               <button 
+                onClick={onComprarClick}
+                className="w-full mt-10 py-5 bg-white/5 hover:bg-blue-600/20 border border-white/10 hover:border-blue-500/50 rounded-3xl text-white font-black uppercase italic text-xs tracking-widest transition-all"
+               >
+                  Ver Disponibilidad
+               </button>
             </div>
           </div>
+
         </div>
       </div>
-      
-      {/* Elementos decorativos de fondo */}
-      <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-96 h-96 bg-blue-50 rounded-full blur-3xl opacity-50" />
-      <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-96 h-96 bg-cyan-50 rounded-full blur-3xl opacity-50" />
+
+      {/* Decorative Accents */}
+      <div className="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-slate-50/5 to-transparent z-10" />
+      <Snowflake className="absolute -right-40 -bottom-40 text-blue-500/5 w-[600px] h-[600px] -rotate-12" />
     </div>
   );
 };

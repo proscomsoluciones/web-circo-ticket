@@ -16,7 +16,11 @@ import {
 import { useAuth } from '../contexto/ContextoAutenticacion';
 import Entrada from './Entrada';
 
-const PerfilUsuario: React.FC = () => {
+interface PerfilUsuarioProps {
+  onVolver: () => void;
+}
+
+const PerfilUsuario: React.FC<PerfilUsuarioProps> = ({ onVolver }) => {
   const { usuario, compras, actualizarUsuario } = useAuth();
   const [activeTab, setActiveTab] = useState<'entradas' | 'editar' | 'seguridad'>('entradas');
   
@@ -71,7 +75,7 @@ const PerfilUsuario: React.FC = () => {
 
           <div className="bg-slate-900 rounded-[40px] p-4 shadow-2xl border-4 border-slate-800">
             {[
-              { id: 'entradas', label: 'Mis Pases', icon: TicketIcon, count: compras.length },
+              { id: 'entradas', label: 'Mis Tickets', icon: TicketIcon, count: compras.length },
               { id: 'editar', label: 'Editar Perfil', icon: Settings },
               { id: 'seguridad', label: 'Seguridad', icon: ShieldCheck }
             ].map((tab) => (
@@ -113,7 +117,7 @@ const PerfilUsuario: React.FC = () => {
             <div className="space-y-8 animate-in slide-in-from-right-4 duration-500">
               <div className="flex justify-between items-end mb-4 px-4">
                 <div>
-                  <h3 className="text-4xl font-black uppercase italic text-blue-600 leading-none mb-2">Mis Pases</h3>
+                  <h3 className="text-4xl font-black uppercase italic text-blue-600 leading-none mb-2">Mis Tickets</h3>
                   <p className="text-slate-400 font-bold italic uppercase text-xs tracking-widest">Gala Internacional 2024</p>
                 </div>
                 <div className="bg-blue-50 p-3 rounded-2xl text-blue-600">
@@ -134,8 +138,14 @@ const PerfilUsuario: React.FC = () => {
                    <div className="bg-slate-50 w-24 h-24 rounded-full flex items-center justify-center text-slate-200 mx-auto mb-6">
                       <TicketIcon size={48} />
                    </div>
-                   <p className="text-2xl font-black text-slate-300 uppercase italic">Aún no tienes pases</p>
+                   <p className="text-2xl font-black text-slate-300 uppercase italic">Aún no tienes tickets</p>
                    <p className="text-slate-400 font-bold mt-2">¡La magia te está esperando!</p>
+                   <button 
+                     onClick={onVolver} 
+                     className="mt-8 px-8 py-4 bg-blue-600 text-white rounded-2xl font-black uppercase italic text-sm shadow-xl shadow-blue-200 hover:bg-blue-700 transition-all"
+                   >
+                     Seguir Explorando
+                   </button>
                 </div>
               )}
             </div>

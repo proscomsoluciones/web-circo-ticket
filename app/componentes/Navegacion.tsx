@@ -14,48 +14,46 @@ const Navegacion: React.FC<NavegacionProps> = ({ onIrAPerfil, onIrAInicio, onIrA
   const { usuario, logout, compras } = useAuth();
 
   return (
-    <nav className="bg-blue-600 text-white p-5 shadow-xl sticky top-0 z-50 border-b-4 border-blue-800">
+    <nav className="bg-slate-900 backdrop-blur-md text-white p-4 shadow-sm sticky top-0 z-50 border-b border-white/10">
       <div className="max-w-6xl mx-auto flex justify-between items-center">
-        <div 
-          className="flex items-center gap-3 cursor-pointer group" 
+        <div
+          className="flex items-center gap-3 cursor-pointer group"
           onClick={onIrAInicio}
         >
-          <div className="bg-white p-2 rounded-xl text-blue-600 rotate-3 group-hover:rotate-0 transition-transform shadow-lg">
-            <Snowflake size={24} />
-          </div>
-          <div>
-            <h1 className="text-xl md:text-2xl font-black tracking-tighter uppercase italic leading-none">Estrellas sobre Hielo</h1>
-            <span className="text-[9px] md:text-[10px] font-bold uppercase tracking-[0.2em] opacity-80">Gala Internacional</span>
-          </div>
+          <img
+            src="/images/logo-momentos.png"
+            alt="Estrellas sobre Hielo"
+            className="h-12 md:h-16 w-auto object-contain transition-transform group-hover:scale-105"
+          />
         </div>
 
         <div className="flex items-center gap-4">
           {usuario ? (
             <div className="flex items-center gap-3">
-              <button 
+              <button
                 onClick={onIrAPerfil}
-                className="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full font-bold transition-all text-sm border border-white/20"
+                className="flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full font-bold transition-all text-sm border border-white/20 text-white"
               >
                 <User size={18} />
                 <span className="hidden sm:inline">Hola, {usuario.nombre.split(' ')[0]}</span>
                 {compras.length > 0 && (
-                  <span className="bg-white text-blue-600 px-2 rounded-full text-[10px] font-black ml-1">
+                  <span className="bg-blue-600 text-white px-2 rounded-full text-[10px] font-black ml-1">
                     {compras.length}
                   </span>
                 )}
               </button>
-              <button 
+              <button
                 onClick={() => { logout(); onIrAInicio(); }}
-                className="p-2 hover:bg-white/10 rounded-full transition-colors"
+                className="p-2 hover:bg-white/10 rounded-full transition-colors text-slate-300"
                 title="Cerrar Sesión"
               >
                 <LogOut size={20} />
               </button>
             </div>
           ) : (
-            <button 
+            <button
               onClick={onIrALogin}
-              className="bg-white text-blue-600 hover:bg-blue-50 px-6 py-2 rounded-full font-black uppercase text-sm transition-all shadow-lg active:scale-95"
+              className="bg-blue-600 text-white hover:bg-blue-700 px-6 py-2 rounded-full font-black uppercase text-sm transition-all shadow-lg active:scale-95 shadow-blue-600/20"
             >
               Iniciar Sesión
             </button>

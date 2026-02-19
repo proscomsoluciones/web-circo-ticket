@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, Suspense } from 'react';
+import { useSearchParams, useRouter } from 'next/navigation';
 import Navegacion from './componentes/Navegacion';
 import Hero from './componentes/Hero';
 import GaleriaShows from './componentes/GaleriaShows';
@@ -13,11 +14,19 @@ import { useAuth } from './contexto/ContextoAutenticacion';
 
 type Vista = 'inicio' | 'compra' | 'login' | 'registro' | 'perfil';
 
-export default function Home() {
-  const [vista, setVista] = useState<Vista>('inicio');
+function HomeContent() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const status = searchParams.get('status');
+  const orderId = searchParams.get('orderId');
+
+  const [vista, setVista] = useState<Vista>(status ? 'compra' : 'inicio');
   const { usuario } = useAuth();
 
-  const irAInicio = () => setVista('inicio');
+  const irAInicio = () => {
+    setVista('inicio');
+    router.replace('/');
+  };
   const irACompra = () => setVista('compra');
   const irALogin = () => setVista('login');
   const irARegistro = () => setVista('registro');
@@ -31,10 +40,10 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans text-slate-900 flex flex-col">
-      <Navegacion 
-        onIrAInicio={irAInicio} 
-        onIrAPerfil={irAPerfil} 
-        onIrALogin={irALogin} 
+      <Navegacion
+        onIrAInicio={irAInicio}
+        onIrAPerfil={irAPerfil}
+        onIrALogin={irALogin}
       />
 
       <main className="flex-1">
@@ -46,23 +55,28 @@ export default function Home() {
         )}
 
         {vista === 'compra' && (
-          <div className="max-w-5xl mx-auto px-4">
-            <ProcesoCompra onFinalizado={irAPerfil} onVolver={irAInicio} />
+          <div className="w-full">
+            <ProcesoCompra
+              onFinalizado={irAPerfil}
+              onVolver={irAInicio}
+              initialStatus={status as any}
+              orderId={orderId}
+            />
           </div>
         )}
 
         {vista === 'login' && (
-          <InicioSesion 
-            onIrARegistro={irARegistro} 
-            onExito={() => setVista('inicio')} 
+          <InicioSesion
+            onIrARegistro={irARegistro}
+            onExito={() => setVista('inicio')}
             onVolver={irAInicio}
           />
         )}
 
         {vista === 'registro' && (
-          <Registro 
-            onIrALogin={irALogin} 
-            onExito={() => setVista('inicio')} 
+          <Registro
+            onIrALogin={irALogin}
+            onExito={() => setVista('inicio')}
             onVolver={irAInicio}
           />
         )}
@@ -95,5 +109,13 @@ export default function Home() {
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #E5E7EB; border-radius: 20px; }
       `}</style>
     </div>
+  );
+}
+
+export default function Home() {
+  return (
+    <Suspense fallback={<div>Cargando...</div>}>
+      <HomeContent />
+    </Suspense>
   );
 }

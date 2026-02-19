@@ -8,22 +8,29 @@ const SHOWS = [
     id: 1,
     title: 'Acrobacias de Élite',
     desc: 'Vuelos que desafían la gravedad en el centro de la pista.',
-    img: '/images/show-1.png',
+    img: '/images/momento-1.jpg',
     color: 'bg-blue-600'
   },
   {
     id: 2,
     title: 'Dúos de Cristal',
     desc: 'Sincronía perfecta y elegancia en cada movimiento.',
-    img: '/images/show-2.png',
+    img: '/images/momento-2.jpg',
     color: 'bg-indigo-600'
   },
   {
     id: 3,
     title: 'Estela Solitaria',
     desc: 'Poder y técnica en una coreografía magistral.',
-    img: '/images/show-3.png',
+    img: '/images/momento-3.jpg',
     color: 'bg-cyan-600'
+  },
+  {
+    id: 4,
+    title: 'Moana Sobre Hielo',
+    desc: 'Magia, valentía y aventura deslizándose frente a tus ojos.',
+    img: '/images/momento-4.jpg',
+    color: 'bg-teal-600'
   }
 ];
 
@@ -36,6 +43,7 @@ const GaleriaShows: React.FC = () => {
             <Camera size={14} />
             <span>Nuestros Actos Principales</span>
           </div>
+
           <h2 className="text-4xl md:text-5xl font-black text-slate-900 uppercase italic leading-none mb-6">
             Momentos <span className="text-blue-600">Inolvidables</span>
           </h2>
@@ -44,25 +52,25 @@ const GaleriaShows: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 px-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 px-4">
           {SHOWS.map((show, idx) => (
-            <div 
-              key={show.id} 
+            <div
+              key={show.id}
               className="group relative bg-white rounded-[40px] overflow-hidden shadow-2xl border border-slate-100 hover:scale-[1.02] transition-all duration-500"
               style={{ animationDelay: `${idx * 200}ms` }}
             >
               <div className="aspect-[4/5] relative overflow-hidden">
-                <img 
-                  src={show.img} 
-                  alt={show.title} 
+                <img
+                  src={show.img}
+                  alt={show.title}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent opacity-80" />
-                
+
                 <div className="absolute top-6 right-6">
-                   <div className={`${show.color} p-3 rounded-2xl text-white rotate-3 group-hover:rotate-0 transition-transform shadow-xl`}>
-                      <Snowflake size={20} />
-                   </div>
+                  <div className={`${show.color} p-3 rounded-2xl text-white rotate-3 group-hover:rotate-0 transition-transform shadow-xl`}>
+                    <Snowflake size={20} />
+                  </div>
                 </div>
 
                 <div className="absolute bottom-8 left-8 right-8 text-white">

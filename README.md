@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Estrellas sobre Hielo
 
-## Getting Started
+Sitio web del espectáculo de patinaje artístico *Estrellas sobre Hielo*, con cartelera y flujo de compra de entradas.
 
-First, run the development server:
+## Funcionalidades
+
+- Portada y galería del espectáculo
+- Selección de ciudad, función, sector y cantidad de entradas para adultos y niños
+- Envío de la compra a una API, que entrega el enlace de la pasarela de pago
+- Registro, inicio de sesión y perfil con las entradas del usuario
+
+> **Estado:** las cuentas de usuario son de demostración y se guardan solo en el navegador. La cartelera y la compra requieren la API, que no está incluida en este repositorio.
+
+## Tecnologías
+
+Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Axios · Lucide
+
+## Instalación
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+El sitio queda disponible en http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Conexión con la API
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+La dirección se define en `API_URL`, dentro de `app/servicios/api.ts`. Por defecto apunta a `http://127.0.0.1:8000/api`.
 
-## Learn More
+| Método | Ruta | Uso |
+|---|---|---|
+| `GET` | `/funciones-cartelera` | Funciones, sectores, precios y cupos |
+| `POST` | `/compras` | Crear una compra |
 
-To learn more about Next.js, take a look at the following resources:
+## Estructura
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+app/
+├── componentes/   # Portada, galería, compra, sesión y perfil
+├── contexto/      # Estado de la sesión
+├── servicios/     # Cliente de la API
+└── page.tsx
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Desarrollado por [Proscom](https://www.proscom.cl).
